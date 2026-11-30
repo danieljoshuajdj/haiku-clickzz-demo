@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rose-courtyard",
+  "name": "The Rose Courtyard",
+  "version": "2.0.0",
+  "entry": "index.html",
+  "direction": "ltr",
+  "features": {
+    "couple": true,
+    "events": true,
+    "gallery": true,
+    "countdown": true,
+    "music": true,
+    "video": true,
+    "story": true,
+    "plannerBranding": true
+  }
+}
