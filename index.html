@@ -241,7 +241,7 @@ button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-
  <p class="cover-note">A little love, sealed for you.</p>
 </div>
 <div id="invitation" inert>
-<a class="skip-link" href="#couple">Skip to the invitation</a>
+<a class="skip-link" href="#countdown">Skip to the invitation</a>
 <header class="hero no-photo" id="top">
  <img id="hero-photo" class="hero-photo" alt="" width="1440" height="960" hidden>
  <video id="hero-video" class="hero-video" muted playsinline webkit-playsinline preload="metadata" loop hidden></video>
@@ -261,13 +261,17 @@ button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-
   <img class="divider" src="assets/images/rose-divider.svg" width="260" height="52" alt="">
   <p class="hero-date" id="hero-date"></p><p class="hero-venue" id="hero-venue"></p>
  </div>
- <div class="hero-bottom"><p class="eyebrow">One love.<br>A lifetime of little moments.</p><a class="scroll-cue" href="#couple" id="scroll-cue">Discover our story<span aria-hidden="true"></span></a></div>
+ <div class="hero-bottom"><p class="eyebrow">One love.<br>A lifetime of little moments.</p><a class="scroll-cue" href="#couple" id="scroll-cue">Discover the invitation<span aria-hidden="true"></span></a></div>
 </header>
 <nav class="navbar" aria-label="Invitation navigation"><div class="wrap nav-inner">
  <a class="nav-logo" href="#top" aria-label="Haiku Clickzz - back to the beginning"><span class="brand-arrow brand-arrow-left" aria-hidden="true">&#10148;</span><span>Haiku Clickzz</span><span class="brand-arrow" aria-hidden="true">&#10148;</span></a>
  <div class="nav-links" id="nav-links"><a href="#couple" data-nav="couple">The couple</a><a href="#events" data-nav="events">The celebrations</a><a href="#story" data-nav="story">Our story</a><a href="#gallery" data-nav="gallery">The memories</a></div>
 </div></nav>
 <main id="page">
+<section class="section countdown-section" id="countdown" data-section="countdown" hidden><img class="countdown-medallion" src="assets/images/garden-medallion.svg" width="360" height="360" alt="" loading="lazy"><div class="wrap">
+ <div class="section-head reveal"><p class="eyebrow">The anticipation</p><h2>Until <em>forever.</em></h2></div>
+ <div class="countdown-grid reveal" id="countdown-grid" role="timer" aria-label="Time until the wedding"><div class="countdown-unit"><strong id="cd-days">00</strong><span>Days</span></div><div class="countdown-unit"><strong id="cd-hours">00</strong><span>Hours</span></div><div class="countdown-unit"><strong id="cd-minutes">00</strong><span>Minutes</span></div><div class="countdown-unit"><strong id="cd-seconds">00</strong><span>Seconds</span></div></div><p class="countdown-done" id="countdown-done" hidden>The day is here. Let love bloom.</p>
+</div><img class="flower" src="assets/images/rose-botanical.png" width="1024" height="1536" alt="" loading="lazy"></section>
 <section class="section couple-section" id="couple" data-section="couple" hidden><div class="wrap">
  <div class="section-head reveal"><p class="eyebrow">The couple</p><h2>A love, <em>like no other.</em></h2></div>
  <div class="couple-grid" id="couple-grid">
@@ -284,10 +288,6 @@ button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-
  <div class="story-copy reveal"><p class="eyebrow">Our story</p><h2>It was always <em>you.</em></h2><p class="story-text" data-wedding="couple.story"></p><img class="divider" src="assets/images/rose-divider.svg" width="260" height="52" alt=""></div>
  <div class="story-visual reveal"><div class="story-photo" data-collapse><img data-wedding-image="couple.couplePhoto" alt="The couple together" width="700" height="875" loading="lazy"></div><img class="flower" src="assets/images/rose-botanical.png" width="1024" height="1536" alt="" loading="lazy"></div>
 </div></section>
-<section class="section countdown-section" id="countdown" data-section="countdown" hidden><img class="countdown-medallion" src="assets/images/garden-medallion.svg" width="360" height="360" alt="" loading="lazy"><div class="wrap">
- <div class="section-head reveal"><p class="eyebrow">The anticipation</p><h2>Until <em>forever.</em></h2></div>
- <div class="countdown-grid reveal" id="countdown-grid" role="timer" aria-label="Time until the wedding"><div class="countdown-unit"><strong id="cd-days">00</strong><span>Days</span></div><div class="countdown-unit"><strong id="cd-hours">00</strong><span>Hours</span></div><div class="countdown-unit"><strong id="cd-minutes">00</strong><span>Minutes</span></div><div class="countdown-unit"><strong id="cd-seconds">00</strong><span>Seconds</span></div></div><p class="countdown-done" id="countdown-done" hidden>The day is here. Let love bloom.</p>
-</div><img class="flower" src="assets/images/rose-botanical.png" width="1024" height="1536" alt="" loading="lazy"></section>
 <section class="section gallery-section" id="gallery" data-section="gallery" hidden><div class="wrap"><div class="section-head reveal"><p class="eyebrow">The memories</p><h2>Love, <em>in every frame.</em></h2></div><div class="gallery-grid" id="gallery-grid"></div><p class="gallery-caption">And the best is yet to come.</p></div></section>
 </main>
 <footer><div class="closing" id="closing"><img class="closing-garland" src="assets/images/rose-garland.png" width="1100" height="367" alt="" loading="lazy"><p class="eyebrow reveal">Together, always</p><p class="closing-names reveal"><span data-wedding="couple.groom.name"></span><span class="amp" data-amp>&amp;</span><span data-wedding="couple.bride.name"></span></p><p class="closing-line reveal">With you, the celebration is complete.</p><img class="divider" src="assets/images/rose-divider.svg" width="260" height="52" alt=""><img class="flower" src="assets/images/rose-botanical.png" width="1024" height="1536" alt="" loading="lazy"><img class="flower right" src="assets/images/rose-botanical.png" width="1024" height="1536" alt="" loading="lazy"></div>
@@ -755,7 +755,7 @@ function safeLink(value, media) {
 }
 function section(name){return document.querySelector('[data-section="'+name+'"]');}
 function showSection(name, visible){var el=section(name);if(el)el.hidden=!visible;document.querySelectorAll('[data-nav="'+name+'"]').forEach(function(a){a.hidden=!visible;});}
-function updateScrollCue(){var first=['couple','events','story','countdown','gallery'].find(function(name){return !section(name).hidden;})||'closing';var cue=document.getElementById('scroll-cue');if(cue)cue.href='#'+first;}
+function updateScrollCue(){var first=['countdown','couple','events','story','gallery'].find(function(name){return !section(name).hidden;})||'closing';var cue=document.getElementById('scroll-cue');if(cue)cue.href='#'+first;}
 function setText(id,value){var el=document.getElementById(id);if(!el)return;el.textContent=text(value);el.hidden=!has(value);}
 function applyImageBindings(data){
  var token=state.renderId;
